@@ -1,0 +1,20 @@
+name: MSBuild (Win32)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+      - name: Build SvarogL4D2
+        run: msbuild SvarogL4D2.sln /p:Configuration=Release /p:Platform=Win32 /m
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SvarogL4D2
+          path: bin/SvarogL4D2.dll
