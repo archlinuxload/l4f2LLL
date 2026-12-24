@@ -86,7 +86,7 @@ bool Hooks::Init()
 		oWndProc = reinterpret_cast<WNDPROC>(SetWindowLongPtrA(hGameWindow, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(HookedWndProc)));
 
 	if (I::Device)
-		Hook(Memory::GetVTable(I::Device)[17], reinterpret_cast<void*>(&HookedPresent), oPresent);
+		Hook(static_cast<void**>(Memory::GetVTable(I::Device))[17], reinterpret_cast<void*>(&HookedPresent), oPresent);
 	if (S::CreateMove)
 		Hook(reinterpret_cast<void*>(S::CreateMove), reinterpret_cast<void*>(&HookedCreateMove), oCreateMove);
 	if (S::PaintTraverse)

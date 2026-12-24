@@ -80,7 +80,8 @@ void Features::FindTarget(Vec3& vHead, Vec3& vOrigin, int& iIndex, float& flBest
 
 	QAngle vView = {};
 	CallVTable<void>(I::Engine, S::kGetViewAnglesIndex, &vView);
-	const ImVec2 vCenter = ImGui::GetIO().DisplaySize * 0.5f;
+	const ImVec2 vDisplay = ImGui::GetIO().DisplaySize;
+	const ImVec2 vCenter = { vDisplay.x * 0.5f, vDisplay.y * 0.5f };
 
 	for (int i = 1; i < kMaxEntities; i++)
 	{

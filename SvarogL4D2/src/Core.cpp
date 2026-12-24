@@ -8,12 +8,12 @@
 
 namespace
 {
-	void Log(const char* sText)
+	void Log(const std::string& sText)
 	{
 		const std::string sPath = S::FolderPath() + "\\load.log";
 		std::ofstream f(sPath, std::ios::app);
 		f << sText << "\n";
-		OutputDebugStringA(sText);
+		OutputDebugStringA(sText.c_str());
 		OutputDebugStringA("\n");
 	}
 
