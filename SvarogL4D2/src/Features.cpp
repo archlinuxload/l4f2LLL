@@ -272,6 +272,6 @@ void Features::Paint(int iMode)
 			Vars.bESP ? "ON" : "OFF", Vars.bTriggerbot ? "ON" : "OFF").c_str(), 240, 240, 245, 255);
 		DrawSurfaceText(16, 50, "F1 toggles bhop | F2 toggles aim | F3 toggles WH", 160, 170, 185, 255);
 		DrawSurfaceText(16, 68, "Config: SvarogL4D2\\config.ini (saved automatically)", 160, 170, 185, 255);
-		DrawSurfaceText(16, 86, std::format("Screen: {}x{}  Netvars: {}", iScreenW, iScreenH, N::Ready() ? "OK" : "FAIL"), 160, 170, 185, 255);
+		DrawSurfaceText(16, 86, std::format("Screen: {}x{}  Netvars: {}", iScreenW, iScreenH, N::Ready() ? "OK" : "FAIL").c_str(), 160, 170, 185, 255);
 	}
 }
