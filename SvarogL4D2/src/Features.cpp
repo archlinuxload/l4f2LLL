@@ -45,7 +45,7 @@ namespace
 		CallVTable<void>(I::Surface, VTable::DrawLine, x0, y0, x1, y1);
 	}
 
-	void DrawText(int x, int y, const char* sText, int r, int g, int b, int a)
+	void DrawSurfaceText(int x, int y, const char* sText, int r, int g, int b, int a)
 	{
 		if (!g_hFont)
 		{
@@ -239,7 +239,7 @@ void Features::Paint(int iMode)
 			if (Vars.bESPBox)
 				DrawOutlinedRect(x0, y0, x1, y1);
 			if (Vars.bESPName)
-				DrawText(x0, y0 - 14, std::format("Entity {}", i).c_str(), r, g, b, 255);
+				DrawSurfaceText(x0, y0 - 14, std::format("Entity {}", i).c_str(), r, g, b, 255);
 			if (Vars.bESPHealth)
 			{
 				const int iBar = y0 + static_cast<int>((y1 - y0) * (1.f - std::clamp(float(iHealth) / 100.f, 0.f, 1.f)));
@@ -250,28 +250,28 @@ void Features::Paint(int iMode)
 			{
 				const float flMeters = sqrtf((vOrigin.x - vLocal.x) * (vOrigin.x - vLocal.x)
 					+ (vOrigin.y - vLocal.y) * (vOrigin.y - vLocal.y)) * 0.01905f;
-				DrawText(x1 + 4, y1 - 14, std::format("{:.0f}m", flMeters).c_str(), r, g, b, 255);
+				DrawSurfaceText(x1 + 4, y1 - 14, std::format("{:.0f}m", flMeters).c_str(), r, g, b, 255);
 			}
 			const int iRage = ReadNet<int>(pEnt, "DT_Witch", "m_rage");
 			if (Vars.bESPWitchRage && iRage > 0)
-				DrawText(x0, y1 + 2, std::format("Rage {}", iRage).c_str(), 255, 90, 90, 255);
+				DrawSurfaceText(x0, y1 + 2, std::format("Rage {}", iRage).c_str(), 255, 90, 90, 255);
 		}
 	}
 
 	// Статус-строка и подсказка по управлению.
 	const bool bOpen = GetAsyncKeyState(VK_INSERT) & 0x8000;
-	DrawText(8, 8, "SVAROGL4D2  [F1] BHOP  [F2] AIM  [F3] WH  [INSERT] MENU", 255, 160, 50, 230);
+	DrawSurfaceText(8, 8, "SVAROGL4D2  [F1] BHOP  [F2] AIM  [F3] WH  [INSERT] MENU", 255, 160, 50, 230);
 	if (bOpen)
 	{
 		SetColor(10, 12, 18, 220);
 		DrawFilledRect(8, 26, 390, 120);
 		SetColor(255, 150, 40, 255);
 		DrawOutlinedRect(8, 26, 390, 120);
-		DrawText(16, 32, std::format("BHOP: {}   AIM: {}   WH: {}   TRIGGER: {}",
+		DrawSurfaceText(16, 32, std::format("BHOP: {}   AIM: {}   WH: {}   TRIGGER: {}",
 			Vars.bBhop ? "ON" : "OFF", Vars.bAimbot ? "ON" : "OFF",
 			Vars.bESP ? "ON" : "OFF", Vars.bTriggerbot ? "ON" : "OFF").c_str(), 240, 240, 245, 255);
-		DrawText(16, 50, "F1 toggles bhop | F2 toggles aim | F3 toggles WH", 160, 170, 185, 255);
-		DrawText(16, 68, "Config: SvarogL4D2\\config.ini (saved automatically)", 160, 170, 185, 255);
-		DrawText(16, 86, std::format("Screen: {}x{}  Netvars: {}", iScreenW, iScreenH, N::Ready() ? "OK" : "FAIL"), 160, 170, 185, 255);
+		DrawSurfaceText(16, 50, "F1 toggles bhop | F2 toggles aim | F3 toggles WH", 160, 170, 185, 255);
+		DrawSurfaceText(16, 68, "Config: SvarogL4D2\\config.ini (saved automatically)", 160, 170, 185, 255);
+		DrawSurfaceText(16, 86, std::format("Screen: {}x{}  Netvars: {}", iScreenW, iScreenH, N::Ready() ? "OK" : "FAIL"), 160, 170, 185, 255);
 	}
 }

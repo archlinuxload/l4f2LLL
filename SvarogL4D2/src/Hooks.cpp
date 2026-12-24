@@ -19,8 +19,8 @@ namespace
 	HWND hGameWindow = nullptr;
 	bool bImGuiInit = false;
 
-	void __thiscall HookedStartDrawing(void* pThis) { oStartDrawing(pThis); }
-	void __thiscall HookedFinishDrawing(void* pThis) { oFinishDrawing(pThis); }
+	void __fastcall HookedStartDrawing(void* pThis, void*) { oStartDrawing(pThis); }
+	void __fastcall HookedFinishDrawing(void* pThis, void*) { oFinishDrawing(pThis); }
 
 	bool __fastcall HookedCreateMove(void* pThis, void* pEdx, float flFrametime, CUserCmd* pCmd)
 	{
