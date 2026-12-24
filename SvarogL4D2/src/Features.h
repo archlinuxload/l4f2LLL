@@ -1,9 +1,10 @@
 #pragma once
 #include "Common.h"
 
-constexpr int IN_ATTACK = 1 << 0;
-constexpr int IN_JUMP   = 1 << 1;
+constexpr int IN_ATTACK  = 1 << 0;
+constexpr int IN_JUMP    = 1 << 1;
 constexpr int IN_ATTACK2 = 1 << 11;
+constexpr int PAINT_UIPANELS = 1 << 0;
 
 struct CUserCmd
 {
@@ -19,9 +20,8 @@ struct CUserCmd
 
 namespace Features
 {
-	void CreateMove(CUserCmd* pCmd, bool bSendPacket);
-	void Paint();
-	void ApplyConVars();
-	bool WorldToScreen(const Vec3& vWorld, ImVec2& vOut);
-	void FindTarget(Vec3& vHead, Vec3& vOrigin, int& iIndex, float& flBestFov);
+	void CreateMove(CUserCmd* pCmd);
+	void Paint(int iMode);
+	void HandleKeys();
+	bool WorldToScreen(const Vec3& vWorld, float& flX, float& flY);
 }

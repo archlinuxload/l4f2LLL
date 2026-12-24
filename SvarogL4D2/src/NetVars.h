@@ -2,8 +2,8 @@
 #include "Common.h"
 #include <unordered_map>
 
-// Оффсеты сетевых переменных грузятся из SvarogL4D2\netvars.ini
-// (ключ вида "DT_BaseEntity::m_vecOrigin=0x84"). Пока оффсет = 0, фича его не использует.
+// Оффсеты сетевых переменных находятся АВТОМАТИЧЕСКИ через GetAllClasses()/RecvTable
+// (универсально для любых сборок L4D2 x86). Файл netvars.ini может переопределить их вручную.
 namespace N
 {
 	void Load();

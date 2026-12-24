@@ -58,6 +58,7 @@ void Menu::Render()
 		ImGui::Separator();
 		Toggle(Vars.bTriggerbot, "Triggerbot");
 		ImGui::SliderInt("Trigger delay (ms)", &Vars.TriggerDelay, 0, 250);
+		ImGui::SliderFloat("Trigger radius (px)", &Vars.TriggerRadius, 2.f, 40.f);
 		Toggle(Vars.bNoRecoil, "No recoil");
 	}
 	else if (g_iTab == 1)

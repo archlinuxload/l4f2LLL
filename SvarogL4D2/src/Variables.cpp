@@ -41,6 +41,7 @@ void Config::Load()
 	Vars.AimSmooth = GetFloat("AimSmooth", 0.f);
 	Vars.bTriggerbot = GetInt("Triggerbot", 0) != 0;
 	Vars.TriggerDelay = GetInt("TriggerDelay", 40);
+	Vars.TriggerRadius = GetFloat("TriggerRadius", 14.f);
 	Vars.bNoRecoil = GetInt("NoRecoil", 0) != 0;
 	Vars.bESP = GetInt("ESP", 1) != 0;
 	Vars.bESPName = GetInt("ESPName", 1) != 0;
@@ -74,6 +75,7 @@ void Config::Save()
 	PutFloat("AimSmooth", Vars.AimSmooth);
 	PutInt("Triggerbot", Vars.bTriggerbot);
 	PutInt("TriggerDelay", Vars.TriggerDelay);
+	PutFloat("TriggerRadius", Vars.TriggerRadius);
 	PutInt("NoRecoil", Vars.bNoRecoil);
 	PutInt("ESP", Vars.bESP);
 	PutInt("ESPName", Vars.bESPName);

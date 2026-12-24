@@ -16,6 +16,7 @@ struct Vars_t
 
 	bool bTriggerbot = false;
 	int TriggerDelay = 40;
+	float TriggerRadius = 14.f;
 
 	bool bNoRecoil = false;
 	bool bESP = true;
