@@ -54,7 +54,6 @@ void Core::Load()
 	Log("SvarogL4D2 load:");
 	Log(std::string("  client=") + (I::Client ? "ok" : "missing"));
 	Log(std::string("  engine=") + (I::Engine ? "ok" : "missing"));
-	Log(std::string("  device=") + (I::Device ? "ok" : "missing"));
 	Log(std::string("  clientmode=") + (I::ClientMode ? "ok" : "missing"));
 	Log(std::string("  netvars(auto)=") + (N::Ready() ? "ok" : "failed"));
 	Log(std::string("  hooks=") + (Hooks::Init() ? "ok" : "failed"));

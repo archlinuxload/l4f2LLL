@@ -21,10 +21,10 @@ namespace VTable
 	constexpr int GetAllClasses       = 7;   // IBaseClientDLL
 	constexpr int GetScreenWidth      = 57;  // IBaseClientDLL
 	constexpr int GetScreenHeight     = 58;  // IBaseClientDLL
-	constexpr int GetClientEntity     = 5;   // IClientEntityList
+	constexpr int GetClientEntity     = 3;   // IClientEntityList (было 5 — краш)
 	constexpr int GetLocalPlayer      = 12;  // IEngineClient
-	constexpr int GetViewAngles       = 12;  // IEngineClient
-	constexpr int SetViewAngles       = 13;  // IEngineClient
+	constexpr int GetViewAngles       = 19;  // IEngineClient
+	constexpr int SetViewAngles       = 20;  // IEngineClient
 	constexpr int ScreenPosition      = 11;  // IVDebugOverlay (Vector3, Vector3&)
 	constexpr int Paint               = 14;  // IEngineVGui (int mode)
 	constexpr int ClientModeCreateMove = 27; // IClientMode (float, CUserCmd*) -> bool

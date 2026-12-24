@@ -29,10 +29,6 @@ bool Interfaces::Init()
 
 	if (S::ClientModePtr)
 		I::ClientMode = *reinterpret_cast<void**>(S::ClientModePtr);
-	if (S::DevicePtr)
-		I::Device = *reinterpret_cast<IDirect3DDevice9**>(S::DevicePtr);
-	else if (auto pExport = static_cast<IDirect3DDevice9**>(Memory::GetExport("shaderapidx9.dll", "g_pD3DDevice")))
-		I::Device = *pExport;
 
 	return I::Client && I::Engine && I::EntityList && I::EngineVGui && I::DebugOverlay && I::Surface;
 }

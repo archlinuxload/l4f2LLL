@@ -57,7 +57,7 @@ namespace
 
 	int FindOffset(RecvTable_t* pTable, const char* sProp, int iDepth)
 	{
-		if (!pTable || !pTable->m_pProps || iDepth > 16)
+		if (!pTable || !pTable->m_pProps || iDepth > 16 || pTable->m_nProps < 0 || pTable->m_nProps > 1024)
 			return 0;
 		for (int i = 0; i < pTable->m_nProps; i++)
 		{

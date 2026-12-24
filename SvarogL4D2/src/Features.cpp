@@ -66,7 +66,7 @@ bool Features::WorldToScreen(const Vec3& vWorld, float& flX, float& flY)
 	if (!I::DebugOverlay)
 		return false;
 	Vec3 vScreen = {};
-	const int iRes = CallVTable<int>(I::DebugOverlay, VTable::ScreenPosition, vWorld, vScreen);
+	const int iRes = CallVTable<int>(I::DebugOverlay, VTable::ScreenPosition, &vWorld, &vScreen);
 	if (!iRes || vScreen.z <= 0.f)
 		return false;
 	flX = vScreen.x;

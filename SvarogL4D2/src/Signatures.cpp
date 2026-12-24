@@ -45,15 +45,6 @@ void S::Load()
 		? *reinterpret_cast<uintptr_t*>(uClientModeInstr + 3)
 		: Parse(ReadKey(sIni.c_str(), "ClientModePtr").c_str());
 
-	const std::string sDevice = ReadKey(sIni.c_str(), "DevicePtr");
-	if (!sDevice.empty())
-		S::DevicePtr = Parse(sDevice.c_str());
-	else
-	{
-		const uintptr_t uDevInstr = Memory::FindPattern("shaderapidx9.dll", "A1 ? ? ? ? 8B 08 6A 03");
-		S::DevicePtr = uDevInstr ? uDevInstr + 1 : 0;
-	}
-
 	const uintptr_t uStart = Memory::FindPattern("vguimatsurface.dll", "33 C5 50 8D 45 F4 64 A3 ? ? ? ? 8B F9 80 3D");
 	S::StartDrawing = uStart ? uStart - 0x1B : 0;
 	const uintptr_t uFinish = Memory::FindPattern("vguimatsurface.dll", "51 56 A1 ? ? ? ? 33 C5 50 8D 45 F4 64 A3 ? ? ? ? 6A");
